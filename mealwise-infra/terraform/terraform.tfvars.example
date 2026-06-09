@@ -1,0 +1,29 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# DO NOT commit terraform.tfvars to version control.
+
+aws_region          = "ap-south-1"
+environment         = "prod"
+app_name            = "mealwise"
+vpc_cidr            = "10.0.0.0/16"
+domain_name         = "mealwise.in"
+
+# RDS
+db_instance_class   = "db.t3.micro"
+db_name             = "mealwise"
+
+# ECS — backend (Java Spring Boot)
+ecs_backend_cpu     = 1024
+ecs_backend_memory  = 2048
+backend_image_tag   = "latest"
+
+# ECS — frontend (Nginx)
+ecs_frontend_cpu    = 256
+ecs_frontend_memory = 512
+frontend_image_tag  = "latest"
+
+# Auto-scaling bounds
+min_capacity        = 1
+max_capacity        = 4
+
+# Alerts
+alert_email         = "ops@mealwise.in"
